@@ -330,10 +330,13 @@ h1 {
 
 /* A single reveal follows the divider. It never moves the text or repeats. */
 @media (prefers-reduced-motion: no-preference) {
-  .restoration-art { --sweep: 1.5s cubic-bezier(.28,.56,.32,1) both }
+  .restoration-art {
+    --sweep-duration: 2.8s;
+    --sweep: var(--sweep-duration) cubic-bezier(.32,.42,.45,1) both;
+  }
   .exposure::before { animation: reveal-image var(--sweep) }
   .scan { animation: scan-image var(--sweep) }
-  .exposure::after, .detail { animation: focus-detail .55s .9s ease-out both }
+  .exposure::after, .detail { animation: focus-detail .8s calc(var(--sweep-duration) - .8s) ease-out both }
   @keyframes reveal-image { from { clip-path: inset(0 16% 0 0) } }
   @keyframes scan-image { from { left: 84% } }
   @keyframes focus-detail { from { opacity: 0 } }
