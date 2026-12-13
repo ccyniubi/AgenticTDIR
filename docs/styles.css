@@ -90,7 +90,7 @@ sup { color: var(--blue); margin-left: 2px; line-height: 0; font-size: .68em; fo
   position: relative;
   padding-block: 14px;
   color: #3a4961;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 550;
   transition: color .18s;
 }
@@ -124,7 +124,7 @@ sup { color: var(--blue); margin-left: 2px; line-height: 0; font-size: .68em; fo
   padding: 12px 20px;
   color: white;
   background: var(--ink);
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 .nav-demo:hover { background: var(--blue); color: white }
 .nav-demo::after, .closing-actions .button::after,
@@ -168,7 +168,7 @@ sup { color: var(--blue); margin-left: 2px; line-height: 0; font-size: .68em; fo
   color: var(--blue);
 }
 .eyebrow { margin-bottom: 16px }
-.hero .eyebrow { display: flex; align-items: center; gap: 13px; letter-spacing: .14em }
+.hero .eyebrow { display: flex; align-items: center; gap: 13px; font-size: 13px; letter-spacing: .14em }
 .mini-line {
   width: 17px;
   height: 17px;
@@ -183,9 +183,9 @@ sup { color: var(--blue); margin-left: 2px; line-height: 0; font-size: .68em; fo
   display: flex;
   align-items: center;
   gap: .15em;
-  font: 700 clamp(66px, 6.55vw, 98px)/1.06 var(--display);
+  font: 700 clamp(68px, 6.85vw, 102px)/1.06 var(--display);
   letter-spacing: -.059em;
-  margin: 0 0 21px -.043em;
+  margin: 0 0 18px -.043em;
 }
 .project-name img { width: .82em; height: .82em; object-fit: contain }
 .gradient-text {
@@ -198,24 +198,25 @@ sup { color: var(--blue); margin-left: 2px; line-height: 0; font-size: .68em; fo
 }
 h1 {
   font-family: var(--sans);
-  font-size: clamp(25px, 2.15vw, 32px);
-  line-height: 1.26;
+  font-size: clamp(25px, 2.32vw, 33px);
+  line-height: 1.23;
   letter-spacing: -.034em;
   font-weight: 600;
   max-width: 37ch;
 }
 .desktop-break { display: none }
-.authors { margin-top: 29px; font-weight: 600; line-height: 1.6; font-size: clamp(14px, 1.12vw, 16px) }
-.author-row, .affiliations { display: flex; flex-wrap: wrap; gap: 5px clamp(13px, 1.35vw, 22px) }
+.authors { margin-top: 27px; font-weight: 600; line-height: 1.5; font-size: clamp(15px, 1.27vw, 18px) }
+.author-row, .affiliations { display: flex; flex-wrap: wrap; gap: 5px clamp(12px, 1.15vw, 17px) }
 .author-row + .author-row { margin-top: 4px }
 .author-row > span, .affiliations > span { white-space: nowrap }
-.affiliations { margin-top: 10px; font-size: 13px; gap: 3px 16px; line-height: 1.55; color: var(--copy) }
+.affiliations { margin-top: 10px; font-size: clamp(13px, 1.06vw, 15px); gap: 3px 15px; line-height: 1.5; color: var(--copy) }
 .affiliations sup { margin: 0 1px 0 0; font-size: .78em }
-.corresponding { margin-top: 5px; font-size: 12px; color: var(--muted) }
-.hero-lead { margin-top: 26px; color: var(--copy); font-size: clamp(14px,1.16vw,16px); line-height: 1.6; max-width: 99%; text-wrap: balance }
+.corresponding { margin-top: 5px; font-size: 14px; color: var(--muted) }
+.hero-lead { margin-top: 23px; color: var(--copy); font-size: clamp(15px, 1.19vw, 17px); line-height: 1.55; text-wrap: balance }
 .hero-lead::first-line { font-size: 1.12em; line-height: 1.8; font-weight: 600; color: var(--ink) }
 .hero-lead strong { color: var(--blue); font-weight: 650 }
-.button-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px }
+.button-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px }
+.button-row .button { font-size: 15px }
 .button {
   color: var(--ink);
   padding: 13px 22px;
@@ -329,9 +330,10 @@ h1 {
 
 /* A single reveal follows the divider. It never moves the text or repeats. */
 @media (prefers-reduced-motion: no-preference) {
-  .exposure::before { animation: reveal-image 1s cubic-bezier(.22,.75,.28,1) both }
-  .scan { animation: scan-image 1s cubic-bezier(.22,.75,.28,1) both }
-  .exposure::after, .detail { animation: focus-detail .42s .5s ease-out both }
+  .restoration-art { --sweep: 1.5s cubic-bezier(.28,.56,.32,1) both }
+  .exposure::before { animation: reveal-image var(--sweep) }
+  .scan { animation: scan-image var(--sweep) }
+  .exposure::after, .detail { animation: focus-detail .55s .9s ease-out both }
   @keyframes reveal-image { from { clip-path: inset(0 16% 0 0) } }
   @keyframes scan-image { from { left: 84% } }
   @keyframes focus-detail { from { opacity: 0 } }
@@ -374,7 +376,7 @@ h1 {
 .stat-strip > div:nth-child(4)::before { background-position-x: 100% }
 .stat-strip strong { font: 600 40px/1.11 var(--display); letter-spacing: -.06em }
 .stat-strip strong span { font-size: .75em }
-.stat-strip > div > span { color: var(--copy); font-size: 14px; max-width: 103px; line-height: 1.42; font-weight: 500 }
+.stat-strip > div > span { color: var(--copy); font-size: 15px; max-width: 108px; line-height: 1.42; font-weight: 500 }
 
 /* Shared section titles */
 .section { padding-block: var(--space) }
@@ -872,9 +874,9 @@ body:has(dialog[open]) { overflow: hidden }
 /* Compact laptops and tablets */
 @media (min-width: 981px) and (max-height: 825px) {
   :root { --nav: 67px }
-  .hero-content { padding-top: 44px }
-  .hero-content > .stat-strip { margin-top: 44px; padding-block: 27px }
-  .project-name { margin-bottom: 16px; font-size: min(6.5vw, 88px) }
+  .hero-content { padding-top: 40px }
+  .hero-content > .stat-strip { margin-top: 40px; padding-block: 27px }
+  .project-name { margin-bottom: 16px; font-size: min(6.85vw, 94px) }
   .authors { margin-top: 23px }
   .hero-lead { margin-top: 19px }
   .button-row { margin-top: 22px }
@@ -883,8 +885,9 @@ body:has(dialog[open]) { overflow: hidden }
 @media (max-width: 1160px) {
   :root { --gutter: 4.4vw }
   .hero-content { grid-template-columns: 55% minmax(0, 1fr) }
-  .hero-lead { font-size: 15px }
-  .affiliations { font-size: 12px; column-gap: 12px }
+  .hero-lead { font-size: 16px; max-width: 94% }
+  .affiliations { font-size: 13px; column-gap: 12px }
+  .corresponding { font-size: 13px }
   .restoration-art { width: 88%; margin-right: 5% }
   .stat-strip > div { gap: 12px }
   .stat-strip > div::before { width: 32px; height: 32px }
@@ -901,18 +904,22 @@ body:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width: 1050px) {
   .nav-links { gap: 20px }
-  .nav-links a { font-size: 13px }
+  .nav-links a { font-size: 14px }
   .button { padding-inline: 16px }
   .button-row { gap: 9px }
-  .hero .eyebrow { font-size: 11px }
+  .hero .eyebrow { font-size: 12px }
   .author-row { column-gap: 12px }
-  .authors { font-size: 13px }
+  .authors { font-size: 14px }
   .intro-grid, .experiment-intro, .supplement-intro { column-gap: 38px }
   .highlights { gap: 4vw }
   .section-heading > p { font-size: 14px }
   .method-steps { grid-template-columns: 1fr 1fr; gap: 32px }
   .method-steps li { padding-right: 0 }
   .method-steps li::before { display: none }
+}
+@media (max-width: 1000px) {
+  .authors { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 19px; margin-top: 20px }
+  .author-row { display: contents }
 }
 @media (max-width: 960px) {
   :root { --nav: 66px; --space: 72px }
@@ -947,10 +954,8 @@ body:has(dialog[open]) { overflow: hidden }
   }
   .nav-links.open { display: flex; justify-content: space-between }
   .nav-links a { font-size: 15px }
-  .project-name { font-size: 6.7vw; margin-bottom: 15px }
-  h1 { font-size: clamp(21px, 2.55vw, 25px) }
-  .authors { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 19px; margin-top: 20px }
-  .author-row { display: contents }
+  .project-name { font-size: 7vw; margin-bottom: 15px }
+  h1 { font-size: clamp(22px, 2.8vw, 26px) }
   .hero-lead { margin-top: 19px }
   .button-row { margin-top: 21px }
   .button-row .button { padding-inline: 13px; font-size: 13px; gap: 7px }
@@ -995,7 +1000,7 @@ body:has(dialog[open]) { overflow: hidden }
   .button-row { gap: 7px }
   .button-row .button { padding: 10px; font-size: 12px; min-height: 43px; gap: 5px }
   .button.primary > span { font-size: 18px }
-  .hero-lead { font-size: 14px; max-width: 92% }
+  .hero-lead { font-size: 15px; max-width: 92% }
   .stat-strip > div { gap: 7px }
   .stat-strip > div::before { width: 24px; height: 24px }
   .stat-strip strong { font-size: 27px }
@@ -1020,17 +1025,17 @@ body:has(dialog[open]) { overflow: hidden }
     text-align: center;
   }
   .hero .eyebrow, .project-name, .authors, .affiliations, .button-row { justify-content: center }
-  .hero .eyebrow { margin-bottom: 14px; font-size: 10px; letter-spacing: .115em; gap: 10px }
+  .hero .eyebrow { margin-bottom: 14px; font-size: 11px; letter-spacing: .115em; gap: 10px }
   .mini-line { transform: scale(.84) }
-  .project-name { font-size: min(13.48vw, 74px); margin: 0 0 13px }
-  h1 { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.28; max-width: 34ch; margin-inline: auto }
+  .project-name { font-size: min(13.75vw, 80px); margin: 0 0 13px }
+  h1 { font-size: clamp(21px, 5.85vw, 28px); line-height: 1.24; max-width: 34ch; margin-inline: auto }
   .restoration-art { grid-area: 4 / 1; width: min(68%, 320px); margin: 30px 5% 26px 0 }
   .scan { width: 1.5px }
   .scan::before, .scan::after { width: 5px; height: 5px; box-shadow: 0 0 0 2px white, 0 0 0 3px #2559ff30 }
-  .authors { display: flex; flex-wrap: wrap; margin: 8px auto 0; max-width: 540px; font-size: 14px; column-gap: 16px }
+  .authors { margin: 8px auto 0; max-width: 560px; font-size: 15px; column-gap: 16px }
   .affiliations { margin: 10px auto 0; gap: 3px 14px }
-  .corresponding { font-size: 11.5px }
-  .hero-lead { margin: 20px auto 0; font-size: 14px; width: min(100%, 53ch) }
+  .corresponding { font-size: 12.5px }
+  .hero-lead { margin: 20px auto 0; font-size: 15px; max-width: 53ch }
   .hero-lead::first-line { line-height: 1.75; font-size: 1.09em }
   .button-row { margin-inline: auto; width: min(100%, 470px) }
   .button-row .button { min-height: 44px; padding-block: 11px }
@@ -1094,23 +1099,25 @@ body:has(dialog[open]) { overflow: hidden }
   .footer-inner { flex-wrap: wrap; gap: 16px }
   .footer-inner p { order: 3; flex-basis: 100%; text-align: left }
 }
+@media (min-width: 600px) and (max-width: 760px) {
+  .authors { display: flex; flex-wrap: wrap }
+}
 @media (max-width: 535px) {
   .nav-demo { display: none }
   .hero-content { padding-top: 28px }
   .hero .eyebrow { margin-bottom: 10px }
-  .restoration-art { width: min(65%, 270px); margin-block: 27px 20px }
+  .restoration-art { width: min(65%, clamp(190px, 25svh, 270px)); margin-block: 27px 18px }
+  .affiliations { margin-top: 8px }
   .hero-lead { margin-top: 15px }
   .button-row { margin-top: 16px }
   .authors {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
     column-gap: clamp(8px, 3.5vw, 17px);
-    font-size: clamp(11.5px, 3.28vw, 14px);
+    font-size: clamp(12px, 3.65vw, 15px);
     letter-spacing: -.015em;
   }
   .button-row { display: grid; grid-template-columns: 1fr 1fr; max-width: 370px }
   .button-row .primary { grid-column: 1 / -1 }
-  .button-row .button { font-size: 14px }
+  .button-row .button { font-size: 15px }
   .showcase .segmented button::before { display: none }
   .showcase .segmented button { font-size: clamp(11.5px, 3.28vw, 14px) }
   .compare-hint { font-size: 11px; gap: 5px }
@@ -1126,8 +1133,9 @@ body:has(dialog[open]) { overflow: hidden }
   .stat-strip > div > span { max-width: 73px; font-size: 11.5px }
   .showcase { padding-inline: 11px }
   .showcase .segmented { gap: 5px }
+  .hero-lead { font-size: clamp(14px, 4.15vw, 15px) }
   .hero-lead::first-line { font-size: min(4.16vw, 15px) }
-  .affiliations { font-size: 11.5px; column-gap: 9px }
+  .affiliations { font-size: 12px; column-gap: 9px }
   .button-row .button { padding-inline: 8px }
   .compare-hint { font-size: 10px }
 }
